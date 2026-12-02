@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { KIND_LABEL } from "@/components/graph/DetailLayer";
 import type { DetailItem, GraphNode } from "@/types/portfolio";
 import s from "../experience.module.css";
-import { getCollectionStats, getHubOverview, getTopTechnologies } from "@/lib/projects";
+import { getHubOverview, getTopTechnologies } from "@/lib/projects";
 
 interface InfoCardProps {
   nodes: readonly GraphNode[];
@@ -53,7 +53,6 @@ export function InfoCard({ nodes, node, neighbors, detail, onSelect, onSelectDet
   }
 
   const overview = node.kind === "projectsHub" ? getHubOverview(nodes, node) : null;
-  const stats = node.collection ? getCollectionStats(node.collection) : (overview?.stats ?? node.metrics);
   const technologies = node.collection ? getTopTechnologies(node.collection, 8) : (overview?.technologies ?? null);
 
   return (
