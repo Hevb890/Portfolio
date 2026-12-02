@@ -28,10 +28,11 @@ class AvatarBoundary extends Component<{ children: ReactNode }, BoundaryState> {
 
 interface AvatarCanvasProps {
   motion: MutableRefObject<MotionState>;
+  nodSignal: MutableRefObject<number>;
   className?: string;
 }
 
-export default function AvatarCanvas({ motion, className }: AvatarCanvasProps) {
+export default function AvatarCanvas({ motion, nodSignal, className }: AvatarCanvasProps) {
   return (
     <div className={className} aria-hidden="true">
       <AvatarBoundary>
@@ -43,7 +44,7 @@ export default function AvatarCanvas({ motion, className }: AvatarCanvasProps) {
         >
           <ambientLight intensity={1.4} />
           <directionalLight position={[3, 6, 5]} intensity={2.2} />
-          <Avatar motion={motion} />
+          <Avatar motion={motion} nodSignal={nodSignal} />
         </Canvas>
       </AvatarBoundary>
     </div>

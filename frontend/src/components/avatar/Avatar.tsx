@@ -28,10 +28,11 @@ function Part({ position, color, children }: { position?: Vector3Tuple; color: s
 
 interface AvatarProps {
   motion: MutableRefObject<MotionState>;
+  nodSignal: MutableRefObject<number>;
 }
 
 /** Stylised guide character: walks while the page scrolls and waves when it rests on a node. */
-export function Avatar({ motion }: AvatarProps) {
+export function Avatar({ motion, nodSignal }: AvatarProps) {
   const root = useRef<Group>(null);
   const head = useRef<Group>(null);
   const armRight = useRef<Group>(null);
@@ -39,6 +40,8 @@ export function Avatar({ motion }: AvatarProps) {
   const legRight = useRef<Group>(null);
   const legLeft = useRef<Group>(null);
   const phase = useRef(0);
+  const lastNodSignal = useRef(nodSignal.current);
+  const nodStartedAt = useRef(Number.NEGATIVE_INFINITY);
 
   useFrame((state, delta) => {
     const body = root.current;
@@ -46,6 +49,10 @@ export function Avatar({ motion }: AvatarProps) {
 
     const { velocity, direction, atNode } = motion.current;
     const time = state.clock.elapsedTime;
+    if (nodSignal.current !== lastNodSignal.current) {
+      lastNodSignal.current = nodSignal.current;
+      nodStartedAt.current = time;
+    }
     phase.current += delta * (4 + velocity * 10);
     const swing = Math.sin(phase.current) * velocity;
 
@@ -58,6 +65,8 @@ export function Avatar({ motion }: AvatarProps) {
     armLeft.current.rotation.z = -ARM_REST - swing * 0.3;
     const armTarget = atNode ? ARM_WAVE + Math.sin(time * 9) * 0.3 : ARM_REST + swing * 0.3;
     armRight.current.rotation.z = MathUtils.damp(armRight.current.rotation.z, armTarget, 8, delta);
+    const nodProgress = Math.min((time - nodStartedAt.current) / 0.45, 1);
+    head.current.rotation.x = nodProgress < 1 ? Math.sin(nodProgress * Math.PI) * 0.24 : 0;
     head.current.rotation.y = atNode ? 0 : Math.sin(time * 0.8) * 0.1;
   });
 
