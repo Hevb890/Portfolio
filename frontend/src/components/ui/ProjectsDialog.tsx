@@ -77,8 +77,8 @@ export function ProjectsDialog({ title, collection, open, onClose }: ProjectsDia
                   {project.outcome ? <div className={s.step}><dt>Outcome</dt><dd>{project.outcome}</dd></div> : null}
                 </dl>
                 <ul className={s.tech}>
-                  {project.technologies.map((tech) => (
-                    <li key={tech} className={s.techChip}>{tech}</li>
+                  {project.technologies.map((tech, index) => (
+                    <li key={`${tech}-${index}`} className={s.techChip}>{tech}</li>
                   ))}
                 </ul>
                 {project.links?.length ? (
