@@ -72,9 +72,9 @@ export function ProjectsDialog({ title, collection, open, onClose }: ProjectsDia
                 </header>
                 <p className={s.projectSummary}>{project.summary}</p>
                 <dl className={s.steps}>
-                  <div className={s.step}><dt>Challenge</dt><dd>{project.challenge}</dd></div>
+                  {project.challenge ? <div className={s.step}><dt>Challenge</dt><dd>{project.challenge}</dd></div> : null}
                   <div className={s.step}><dt>Approach</dt><dd>{project.approach}</dd></div>
-                  <div className={s.step}><dt>Outcome</dt><dd>{project.outcome}</dd></div>
+                  {project.outcome ? <div className={s.step}><dt>Outcome</dt><dd>{project.outcome}</dd></div> : null}
                 </dl>
                 <ul className={s.tech}>
                   {project.technologies.map((tech) => (

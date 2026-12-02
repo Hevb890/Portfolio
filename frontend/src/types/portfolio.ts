@@ -38,9 +38,9 @@ export interface ProjectItem {
   status: ProjectStatus;
   role: string;
   summary: string;
-  challenge: string;
+  challenge?: string;
   approach: string;
-  outcome: string;
+  outcome?: string;
   technologies: readonly string[];
   links?: readonly ProjectLink[];
 }
