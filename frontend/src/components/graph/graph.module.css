@@ -60,3 +60,9 @@
 @media (prefers-reduced-motion: reduce) { .detail, .tetherDetail, .detailBody { transition: none; } }
 
 .netLine { stroke: var(--line); stroke-width: 1.5; }
+
+@media (max-width: 700px) {
+  .label { font-size: 17px; }
+  .detailLabel { font-size: 14px; }
+  .detailMeta { font-size: 12px; }
+}
