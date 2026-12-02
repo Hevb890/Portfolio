@@ -23,6 +23,7 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
   const markerRef = useRef<SVGCircleElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const motion = useRef<MotionState>({ velocity: 0, direction: 1, atNode: true });
+  const nodSignal = useRef(0);
   const [detailId, setDetailId] = useState<string | null>(null);
 
   const [projectsOpen, setProjectsOpen] = useState(false);
@@ -47,6 +48,7 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
 
   const selectNode = useCallback(
     (index: number) => {
+      nodSignal.current += 1;
       if (index === activeRef.current && nodes[index]?.collection) {
         setProjectsOpen(true);
         return;
@@ -94,7 +96,7 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
       <div className={s.spacer} style={{ height: `${nodes.length * SCROLL_VH_PER_NODE}vh` }} aria-hidden="true" />
 
       <div className={s.stage}>
-        <AvatarCanvas motion={motion} className={s.avatar} />
+        <AvatarCanvas motion={motion} nodSignal={nodSignal} className={s.avatar} />
         <GraphCanvas
           className={s.svg}
           data={data}
@@ -109,9 +111,16 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
 
       <div ref={barRef} className={s.bar} role="presentation" />
       <header className={s.hud}>
-        <strong>{owner.name} · {owner.role}</strong>
-        <button type="button" className={s.feedbackButton}>
-          Send feedback on portfolio
+        <strong className={s.identity}>
+          {owner.name}
+          <span className={s.role}>
+            <span className={s.roleSeparator}> · </span>
+            {owner.role}
+          </span>
+        </strong>
+        <button type="button" className={s.feedbackButton} aria-label="Send feedback on the portfolio">
+          <span className={s.feedbackLong}>Send feedback on portfolio</span>
+          <span className={s.feedbackShort}>Feedback</span>
         </button>
       </header>
 
