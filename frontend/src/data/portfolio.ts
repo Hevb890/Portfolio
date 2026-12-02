@@ -243,7 +243,7 @@ export const portfolioData: PortfolioData = {
       contacts: [
         { label: "Email", url: "mailto:hevinduharshana@gmail.com" },
         { label: "Tel", url: "tel:+94 76 381 084" },
-        { label: "LinkedIn", url: "https://www.linkedin.com/in/hevindu-tilakasena/" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/hevindu-tilakasena-8379b8202/" },
         { label: "Github", url: "https://github.com/Hevb890" },
       ],
     },
