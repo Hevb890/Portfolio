@@ -7,22 +7,32 @@ Interactive UX/UI portfolio: a 2D graph you traverse by scrolling or clicking, w
 ## Run
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local   # optional
 npm run dev                  # http://localhost:3000
-npm run typecheck && npm run lint && npm run build
+npm run lint && npm run typecheck && npm test && npm run build
 ```
 
 ## Content
 
 All content is hard-coded in `src/data/portfolio.ts` (nodes, metrics, positions, tools). Edit that file.
 
+## SEO and GitHub Pages
+
+The deployment URL is configured once in `site-config.json`; the Next.js base path,
+canonical metadata, sitemap, and logo path are derived from it. Update it if the Pages URL
+changes (for example, when using a custom domain). After deployment, submit the sitemap URL
+shown in `robots.txt` to Google Search Console and verify the site is crawlable.
+
 ## FastAPI integration
 
-Set `API_URL` (e.g. `https://api.example.com`) and the server component fetches
-`GET {API_URL}/api/v1/portfolio` (cached for 5 minutes). The JSON must match `PortfolioData`
-in `src/types/portfolio.ts`. If the request fails or the shape is invalid, the app logs an error
-and falls back to the hard-coded data, so the site never breaks.
+Set `API_URL` (e.g. `https://api.example.com`) to fetch
+`GET {API_URL}/api/v1/portfolio` while building the static export. GitHub Pages serves static
+files, so API data does not refresh on visitor requests; deploy again to publish newer API data.
+For GitHub Actions, configure `API_URL` as a repository Actions variable. Leave it unset to use
+the bundled content in `src/data/portfolio.ts`. The response is
+validated against the portfolio schema before use. If the request fails or the response is
+invalid, the build logs the error and uses the bundled data.
 
 Minimal FastAPI endpoint:
 
@@ -35,7 +45,7 @@ def portfolio() -> dict:
     return {...}  # same shape as PortfolioData (camelCase keys)
 ```
 
-Because the fetch runs on the Next.js server, no CORS configuration is needed.
+Because the fetch runs during the build on the Next.js server, no browser CORS configuration is needed.
 
 ## Structure
 

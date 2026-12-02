@@ -80,5 +80,5 @@ export interface Satellite {
 export interface PortfolioData {
   owner: { name: string; initials: string; role: string };
   nodes: readonly GraphNode[];
-  satellites: readonly Satellite[];
+  satellites?: readonly Satellite[];
 }

@@ -25,6 +25,8 @@ export function InfoCard({ nodes, node, neighbors, detail, onSelect, onSelectDet
   }, [node.id, detail?.id]);
 
   if (detail) {
+    const detailUrl = detail.url && isSafeUrl(detail.url) ? detail.url : null;
+
     return (
       <section ref={cardRef} className={s.card} tabIndex={0} aria-live="polite" aria-labelledby="node-title">
         <small className={s.cardKicker}>{KIND_LABEL[detail.kind]} · {detail.year}</small>
@@ -42,8 +44,8 @@ export function InfoCard({ nodes, node, neighbors, detail, onSelect, onSelectDet
           </>
         ) : null}
         <div className={s.links}>
-          {detail.url ? (
-            <a className={s.linkPrimary} href={detail.url} target="_blank" rel="noopener noreferrer">Read →</a>
+          {detailUrl ? (
+            <a className={s.linkPrimary} href={detailUrl} {...externalLinkProps(detailUrl)}>Read →</a>
           ) : null}
           <button type="button" className={s.linkButton} onClick={() => onSelectDetail(null)}>
             ← Back to {node.label}

@@ -227,7 +227,6 @@ export const portfolioData: PortfolioData = {
           year: 2026,
           summary: "This paper presents an agent-based model to understand the dynamics of social media trust, organizational reputation, and network-driven donation fulfillment in disaster response scenarios inspired by ditwah cyclone affected in Sri Lanka in November 2026 .",
           awards: ["EPISTEMIX Social Science Impact Award "],
-          url: "#",
         },
       ]
     },
@@ -243,16 +242,9 @@ export const portfolioData: PortfolioData = {
       contacts: [
         { label: "Email", url: "mailto:hevinduharshana@gmail.com" },
         { label: "Tel", url: "tel:+94 76 381 084" },
-        { label: "LinkedIn", url: "https://www.linkedin.com/in/hevindu-tilakasena/" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/hevindu-tilakasena-8379b8202/" },
         { label: "Github", url: "https://github.com/Hevb890" },
       ],
     },
-  ],
-  satellites: [
-    { label: "Research", parentId: "process", offset: { x: -140, y: 120 }, step: 1 },
-    { label: "Define", parentId: "process", offset: { x: -60, y: 170 }, step: 2 },
-    { label: "Ideate", parentId: "process", offset: { x: 60, y: 170 }, step: 3 },
-    { label: "Prototype", parentId: "process", offset: { x: 140, y: 110 }, step: 4 },
-    { label: "Test", parentId: "process", offset: { x: 150, y: 0 }, step: 5 },
   ],
 };

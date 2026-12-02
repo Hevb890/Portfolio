@@ -49,7 +49,7 @@ function GraphCanvasBase({ data, activeIndex, worldRef, markerRef, onSelect, cla
           return <path key={`${a.id}-${b.id}`} className={cx(s.edge, on && s.edgeActive)} d={edgePath(a.position, b.position)} />;
         })}
 
-        {satellites.map((sat) => {
+        {satellites?.map((sat) => {
           const parent = nodeById.get(sat.parentId);
           if (!parent) return null;
           const x = parent.position.x + sat.offset.x;
