@@ -17,6 +17,14 @@ npm run typecheck && npm run lint && npm run build
 
 All content is hard-coded in `src/data/portfolio.ts` (nodes, metrics, positions, tools). Edit that file.
 
+## SEO and GitHub Pages
+
+The app exports canonical/Open Graph metadata plus `robots.txt` and `sitemap.xml`.
+They are configured for `https://hevb890.github.io/Portfolio`; update `src/lib/site.ts` if the
+Pages URL changes (for example, when using a custom domain). After deployment, submit
+`https://hevb890.github.io/Portfolio/sitemap.xml` in Google Search Console and verify that
+the generated Pages URL is crawlable.
+
 ## FastAPI integration
 
 Set `API_URL` (e.g. `https://api.example.com`) and the server component fetches
