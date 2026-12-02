@@ -25,6 +25,9 @@ function GraphCanvasBase({ data, activeIndex, worldRef, markerRef, onSelect, cla
   const { nodes, satellites, owner } = data;
   const edges = useMemo(() => buildEdges(nodes), [nodes]);
   const nodeById = useMemo(() => new Map(nodes.map((node) => [node.id, node])), [nodes]);
+  const projectsHubIndex = nodes.findIndex((node) => node.kind === "projectsHub");
+  const showingProjectBranches =
+    activeIndex === projectsHubIndex || nodes[activeIndex]?.kind === "projects";
 
   const stateOf = (index: number): NodeState =>
     index === activeIndex ? "active" : index < activeIndex ? "visited" : "idle";
@@ -36,6 +39,12 @@ function GraphCanvasBase({ data, activeIndex, worldRef, markerRef, onSelect, cla
           const a = nodes[from];
           const b = nodes[to];
           if (!a || !b) return null;
+          if (
+            (a.collection || b.collection) &&
+            !showingProjectBranches &&
+            from !== activeIndex &&
+            to !== activeIndex
+          ) return null;
           const on = from === activeIndex || to === activeIndex;
           return <path key={`${a.id}-${b.id}`} className={cx(s.edge, on && s.edgeActive)} d={edgePath(a.position, b.position)} />;
         })}
@@ -72,6 +81,7 @@ function GraphCanvasBase({ data, activeIndex, worldRef, markerRef, onSelect, cla
         <circle ref={markerRef} className={s.marker} r={0} />
 
         {nodes.map((node, index) => (
+          node.collection && !showingProjectBranches && index !== activeIndex ? null :
           <GraphNodeView key={node.id} node={node} index={index} state={stateOf(index)} initials={owner.initials} onSelect={onSelect} />
         ))}
       </g>

@@ -3,6 +3,7 @@ import { KIND_LABEL } from "@/components/graph/DetailLayer";
 import type { DetailItem, GraphNode } from "@/types/portfolio";
 import s from "../experience.module.css";
 import { getHubOverview, getTopTechnologies } from "@/lib/projects";
+import { externalLinkProps, isSafeUrl } from "@/lib/url";
 
 interface InfoCardProps {
   nodes: readonly GraphNode[];
@@ -54,20 +55,40 @@ export function InfoCard({ nodes, node, neighbors, detail, onSelect, onSelectDet
 
   const overview = node.kind === "projectsHub" ? getHubOverview(nodes, node) : null;
   const technologies = node.collection ? getTopTechnologies(node.collection, 8) : (overview?.technologies ?? null);
-
+  const contacts = node.contacts?.filter((contact) => isSafeUrl(contact.url)) ?? [];
+  const details = node.details ?? [];
   return (
     <section ref={cardRef} className={s.card} tabIndex={0} aria-live="polite" aria-labelledby="node-title">
       <small className={s.cardKicker}>{node.label}</small>
       <h2 id="node-title" className={s.cardTitle}>{node.title}</h2>
       <p className={s.cardText}>{node.summary}</p>
-      <dl className={s.metrics}>
-        {node.metrics.map((metric) => (
-          <div key={metric.label} className={s.metric}>
-            <dt>{metric.label}</dt>
-            <dd>{metric.value}</dd>
+      {node.metrics?.length ? (
+        <dl className={s.metrics}>
+          {node.metrics.map((metric) => (
+            <div key={metric.label} className={s.metric}>
+              <dt>{metric.label}</dt>
+              <dd>{metric.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {contacts.length > 0 ? (
+        <>
+          <p className={s.sectionLabel}>Get in touch</p>
+          <div className={s.links} style={{ marginBottom: 12 }}>
+            {contacts.map((contact, index) => (
+              <a
+                key={contact.url}
+                className={index === 0 ? s.linkPrimary : s.linkButton}
+                href={contact.url}
+                {...externalLinkProps(contact.url)}
+              >
+                {contact.label} {contact.url.startsWith("http") ? "↗" : "→"}
+              </a>
+            ))}
           </div>
-        ))}
-      </dl>
+        </>
+      ) : null}
       {technologies ? (
         <>
           <p className={s.sectionLabel}>Technologies used</p>
@@ -77,29 +98,29 @@ export function InfoCard({ nodes, node, neighbors, detail, onSelect, onSelectDet
             ))}
             {technologies.remaining > 0 && <li className={s.techChip}>+{technologies.remaining} more</li>}
           </ul>
-          {node.collection ? (
-            <div className={s.links} style={{ margin: "12px 0" }}>
-              <button type="button" className={s.linkPrimary} aria-haspopup="dialog" onClick={onOpenProjects}>
-                Open projects →
-              </button>
-            </div>
-          ) : null}
+            {node.collection ? (
+              <div className={s.links} style={{ margin: "12px 0" }}>
+                <button type="button" className={s.linkPrimary} aria-haspopup="dialog" onClick={onOpenProjects}>
+                  Open projects →
+                </button>
+              </div>
+            ) : null}
         </>
       ) : null}
-      {node.details?.length ? (
+      {details.length ? (
         <>
-          <p className={s.sectionLabel}>Explore</p>
-          <div className={s.links}>
-            {node.details.map((item) => (
-              <button key={item.id} type="button" className={s.linkButton} onClick={() => onSelectDetail(item.id)}>
-                {item.label}
-              </button>
-            ))}
-          </div>
+            <p className={s.sectionLabel}>Explore</p>
+            <div className={s.links}>
+              {details.map((item) => (
+                <button key={item.id} type="button" className={s.linkButton} onClick={() => onSelectDetail(item.id)}>
+                  {item.label}
+                </button>
+              ))}
+            </div>
         </>
       ) : null}
       {neighbors.length > 0 && (
-        <div className={s.links} style={{ marginTop: node.details?.length ? 12 : 0 }}>
+        <div className={s.links} style={{ marginTop: details.length ? 12 : 0 }}>
           {neighbors.map((neighbor) => (
             <button key={neighbor.id} type="button" className={s.linkButton} onClick={() => onSelect(neighbor.id)}>
               → {neighbor.title}
