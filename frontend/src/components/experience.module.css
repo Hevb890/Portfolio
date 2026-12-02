@@ -30,12 +30,29 @@
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @keyframes bob { 50% { transform: translateY(5px); } }
 @media (max-width: 700px) {
-  .avatar { width: 150px; height: 200px; top: calc(var(--safe-top) + 44px); bottom: auto; }
+  .hud { top: calc(var(--safe-top) + 10px); left: 12px; right: 12px; align-items: flex-start; gap: 8px; font-size: 12px; }
+  .hud strong { flex: 1 1 auto; max-width: 56%; line-height: 1.25; }
+  .feedbackButton { flex: 0 1 auto; max-width: 44%; min-height: 40px; padding: 7px 10px; font-size: 11px; line-height: 1.2; }
+  .avatar { top: calc(var(--safe-top) + 66px); right: 4px; bottom: auto; width: 112px; height: 150px; }
   .hint { display: none; }
-  .card { padding: 14px 16px; }
-  .cardTitle { font-size: 20px; }
-  .cardText { margin-bottom: 10px; font-size: 14px; }
-  .metrics { margin-bottom: 10px; }
+  .card { left: 12px; bottom: calc(var(--safe-bottom) + 10px); width: calc(100% - 24px); max-height: min(42dvh, 360px); padding: 14px; border-radius: 16px; }
+  .cardTitle { font-size: 19px; }
+  .cardText { margin-bottom: 10px; font-size: 13px; line-height: 1.45; }
+  .cardMeta { font-size: 12px; }
+  .metrics { grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 6px; margin-bottom: 10px; }
+  .metric { padding: 7px 8px; }
+  .metric dd { font-size: 15px; }
+  .links { gap: 6px; }
+  .linkButton, .linkPrimary, button.linkPrimary { min-height: 42px; padding: 9px 12px; font-size: 12px; }
+  .techChip { padding: 5px 9px; font-size: 11px; }
+  .dialog { width: calc(100% - 16px); max-width: none; max-height: 92dvh; border-radius: 18px; }
+  .dialogHead { padding: 18px 56px 14px 16px; }
+  .dialogTitle { font-size: 21px; }
+  .dialogBody { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .projectCard { min-width: 0; padding: 14px; gap: 10px; }
+  .projectHead { flex-wrap: wrap; }
+  .projectTitle { font-size: 16px; }
+  .projectSummary, .step dd { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
 
@@ -45,7 +62,7 @@
 
 /* Scrollable info card: wheel/touch scrolling stays inside the card instead of moving the graph. */
 .card { max-height: min(62vh, 560px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--green-400) transparent; }
-@media (max-width: 700px) { .card { max-height: 52vh; } }
+@media (max-width: 700px) { .card { max-height: min(42dvh, 360px); -webkit-overflow-scrolling: touch; } }
 
 .project { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; }
 .panel { padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }

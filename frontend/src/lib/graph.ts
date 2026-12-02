@@ -55,9 +55,9 @@ export function computeCameraPose(
 
   const x = from.x + (to.x - from.x) * t;
   const y = from.y + (to.y - from.y) * t;
-  const scale = (compact ? 0.75 : 1.1) - Math.sin(t * Math.PI) * 0.25;
+  const scale = (compact ? 0.68 : 1.1) - Math.sin(t * Math.PI) * (compact ? 0.08 : 0.25);
   const translateX = viewportWidth / 2 + (compact ? 0 : viewportWidth * 0.06) - x * scale;
-  const translateY = viewportHeight * (compact ? 0.5 : 0.45) - y * scale;
+  const translateY = viewportHeight * (compact ? 0.22 : 0.45) - y * scale;
 
   return {
     transform: `translate(${translateX} ${translateY}) scale(${scale})`,
