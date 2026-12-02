@@ -13,6 +13,18 @@
 .feedbackButton { min-height: 36px; padding: 8px 14px; color: var(--surface); font: inherit; font-size: 13px; font-weight: 600; text-align: right; white-space: nowrap; background: var(--accent); border: 0; border-radius: 99px; cursor: pointer; pointer-events: auto; }
 .feedbackButton:hover { background: var(--ink); }
 .feedbackButton:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.feedbackDialog { width: min(400px, calc(100% - 32px)); max-width: none; max-height: none; margin: auto; padding: 28px; color: var(--ink); text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 30px 80px rgba(31, 42, 36, 0.28); }
+.feedbackDialog[open] { animation: expand 0.2s ease-out; }
+.feedbackDialog::backdrop { background: rgba(31, 42, 36, 0.35); backdrop-filter: blur(3px); }
+.feedbackDialogContent { display: flex; flex-direction: column; align-items: center; }
+.feedbackIcon { display: grid; width: 64px; height: 64px; place-items: center; color: var(--accent); background: var(--green-200); border-radius: 50%; }
+.feedbackIcon svg { width: 32px; height: 32px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.feedbackBadge { margin: 16px 0 0; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.feedbackDialogTitle { margin: 8px 0; font-size: 22px; line-height: 1.2; }
+.feedbackDialogText { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.feedbackAction { min-height: 40px; margin-top: 20px; padding: 9px 18px; color: var(--surface); font: inherit; font-size: 13px; font-weight: 600; background: var(--accent); border: 0; border-radius: 99px; cursor: pointer; }
+.feedbackAction:hover { background: var(--ink); }
+.feedbackAction:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .card {
   position: fixed; left: 20px; bottom: calc(var(--safe-bottom) + 20px); width: min(420px, calc(100% - 40px));
   padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
@@ -107,5 +119,5 @@ button.linkPrimary { border: 0; cursor: pointer; font: inherit; font-size: 13px;
 .step dd { margin: 0; font-size: 14px; line-height: 1.45; }
 @keyframes expand { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
 @media (max-width: 700px) { .dialog { width: calc(100% - 16px); max-height: 92dvh; } .dialogBody { padding: 14px; } }
-@media (prefers-reduced-motion: reduce) { .dialog[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .dialog[open], .feedbackDialog[open] { animation: none; } }
 a.linkButton { display: inline-flex; align-items: center; text-decoration: none; }

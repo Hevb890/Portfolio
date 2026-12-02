@@ -7,6 +7,7 @@ import { InfoCard } from "@/components/ui/InfoCard";
 import { useCameraLoop } from "@/hooks/useCameraLoop";
 import { SCROLL_VH_PER_NODE, getNeighbors } from "@/lib/graph";
 import { scrollToNode } from "@/lib/scroll";
+import { FeedbackDialog } from "@/components/ui/FeedbackDialog";
 import type { MotionState } from "@/types/motion";
 import type { PortfolioData } from "@/types/portfolio";
 import s from "./experience.module.css";
@@ -27,6 +28,7 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
   const [detailId, setDetailId] = useState<string | null>(null);
 
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const activeRef = useRef(0);
   const navigationTargetRef = useRef<number | null>(null);
 
@@ -118,13 +120,14 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
             {owner.role}
           </span>
         </strong>
-        <button type="button" className={s.feedbackButton} aria-label="Send feedback on the portfolio">
+        <button type="button" className={s.feedbackButton} aria-label="Send feedback on the portfolio" onClick={() => setFeedbackOpen(true)}>
           <span className={s.feedbackLong}>Send feedback on portfolio</span>
           <span className={s.feedbackShort}>Feedback</span>
         </button>
       </header>
 
       <InfoCard nodes={nodes} node={activeNode} neighbors={neighbors} detail={activeDetail} onSelect={selectId} onSelectDetail={setDetailId} onOpenProjects={() => setProjectsOpen(true)} />
+      <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
       {activeNode.collection ? (
         <ProjectsDialog title={activeNode.title} collection={activeNode.collection} open={projectsOpen} onClose={closeProjects} />
       ) : null}
