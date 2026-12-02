@@ -94,6 +94,7 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
       <div className={s.spacer} style={{ height: `${nodes.length * SCROLL_VH_PER_NODE}vh` }} aria-hidden="true" />
 
       <div className={s.stage}>
+        <AvatarCanvas motion={motion} className={s.avatar} />
         <GraphCanvas
           className={s.svg}
           data={data}
@@ -105,7 +106,6 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
           onSelectDetail={setDetailId}
         />
       </div>
-      <AvatarCanvas motion={motion} className={s.avatar} />
 
       <div ref={barRef} className={s.bar} role="presentation" />
       <header className={s.hud}>
