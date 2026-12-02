@@ -7,6 +7,9 @@
 .avatar { position: absolute; z-index: 0; right: 12px; bottom: calc(var(--safe-bottom) + 8px); width: 300px; height: 400px; pointer-events: none; }
 .bar { position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .hud { position: fixed; top: calc(var(--safe-top) + 16px); left: 20px; right: 20px; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; pointer-events: none; }
+.identity { display: flex; align-items: center; gap: 10px; }
+.identityMark { flex: none; width: 40px; height: 40px; border-radius: 12px; }
+.identityText { display: inline-block; min-width: 0; }
 .roleSeparator { white-space: pre; }
 .feedbackShort { display: none; }
 .hudMuted { color: var(--muted); }
@@ -27,7 +30,9 @@
 .feedbackAction:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .card {
   position: fixed; left: 20px; bottom: calc(var(--safe-bottom) + 20px); width: min(420px, calc(100% - 40px));
-  padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+  max-height: min(62vh, 560px); padding: 20px 22px; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--green-400) transparent;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
 }
 .cardKicker { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .cardTitle { margin: 6px 0 8px; font-size: 25px; line-height: 1.15; }
@@ -46,6 +51,7 @@
 @media (max-width: 700px) {
   .hud { top: calc(var(--safe-top) + 10px); left: 12px; right: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 12px; font-size: 12px; }
   .identity { min-width: 0; line-height: 1.2; }
+  .identityMark { width: 34px; height: 34px; }
   .role { display: block; max-width: 32ch; margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 400; line-height: 1.25; }
   .roleSeparator { display: none; }
   .feedbackButton { justify-self: end; min-height: 36px; padding: 7px 12px; font-size: 11px; line-height: 1.2; }
@@ -53,7 +59,7 @@
   .feedbackShort { display: inline; }
   .avatar { z-index: 2; top: calc(var(--safe-top) + 66px); right: 4px; bottom: auto; width: 80px; height: 110px; }
   .hint { display: none; }
-  .card { left: 12px; bottom: calc(var(--safe-bottom) + 10px); width: calc(100% - 24px); max-height: min(42dvh, 360px); padding: 14px; border-radius: 16px; }
+  .card { left: 12px; bottom: calc(var(--safe-bottom) + 10px); width: calc(100% - 24px); max-height: min(42dvh, 360px); padding: 14px; border-radius: 16px; -webkit-overflow-scrolling: touch; }
   .cardTitle { font-size: 19px; }
   .cardText { margin-bottom: 10px; font-size: 13px; line-height: 1.45; }
   .cardMeta { font-size: 12px; }
@@ -78,10 +84,6 @@
 .linkPrimary { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 14px; color: var(--surface); font-size: 13px; font-weight: 600; text-decoration: none; background: var(--accent); border-radius: 99px; }
 .sectionLabel { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
 
-/* Scrollable info card: wheel/touch scrolling stays inside the card instead of moving the graph. */
-.card { max-height: min(62vh, 560px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--green-400) transparent; }
-@media (max-width: 700px) { .card { max-height: min(42dvh, 360px); -webkit-overflow-scrolling: touch; } }
-
 .project { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; }
 .panel { padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
 .panelTitle { margin: 0 0 6px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -90,12 +92,10 @@
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; font-weight: 600; }
 .bullets { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
-.tech { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tech { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; padding: 0; list-style: none; }
 .techChip { padding: 4px 10px; font-size: 12px; font-weight: 600; background: var(--green-200); border-radius: 99px; }
 
 /* Technologies + shared buttons */
-.tech { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; padding: 0; list-style: none; }
-.techChip { padding: 4px 10px; font-size: 12px; font-weight: 600; background: var(--green-200); border-radius: 99px; }
 button.linkPrimary { border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; }
 
 /* Projects dialog */

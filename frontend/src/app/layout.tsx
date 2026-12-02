@@ -12,7 +12,7 @@ const font = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
-  title: "Hevindu Tilakasena | AI and Agentic Systems",
+  title: "Hevindu Tilakasena",
   description:
     "Explore the portfolio of Hevindu Tilakasena, an AI professional working on agentic systems, machine learning, and computational social science.",
   applicationName: "Hevindu Tilakasena Portfolio",

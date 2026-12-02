@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type MouseEvent } from "react";
 import { getTopTechnologies } from "@/lib/projects";
+import { externalLinkProps, isSafeUrl } from "@/lib/url";
 import type { ProjectCollection } from "@/types/portfolio";
 import s from "../experience.module.css";
 
@@ -61,37 +62,40 @@ export function ProjectsDialog({ title, collection, open, onClose }: ProjectsDia
           </header>
 
           <div className={s.dialogBody}>
-            {collection.projects.map((project) => (
-              <article key={project.id} className={s.projectCard}>
-                <header className={s.projectHead}>
-                  <div>
-                    <h3 className={s.projectTitle}>{project.title}</h3>
-                    <p className={s.projectMeta}>{project.year} · {project.role}</p>
-                  </div>
-                  <span className={s.statusTag}>{project.status}</span>
-                </header>
-                <p className={s.projectSummary}>{project.summary}</p>
-                <dl className={s.steps}>
-                  {project.challenge ? <div className={s.step}><dt>Challenge</dt><dd>{project.challenge}</dd></div> : null}
-                  <div className={s.step}><dt>Approach</dt><dd>{project.approach}</dd></div>
-                  {project.outcome ? <div className={s.step}><dt>Outcome</dt><dd>{project.outcome}</dd></div> : null}
-                </dl>
-                <ul className={s.tech}>
-                  {project.technologies.map((tech, index) => (
-                    <li key={`${tech}-${index}`} className={s.techChip}>{tech}</li>
-                  ))}
-                </ul>
-                {project.links?.length ? (
-                  <div className={s.links}>
-                    {project.links.map((link) => (
-                      <a key={link.url} className={s.linkPrimary} href={link.url} target="_blank" rel="noopener noreferrer">
-                        {link.label} →
-                      </a>
+            {collection.projects.map((project) => {
+              const links = project.links?.filter((link) => isSafeUrl(link.url)) ?? [];
+              return (
+                <article key={project.id} className={s.projectCard}>
+                  <header className={s.projectHead}>
+                    <div>
+                      <h3 className={s.projectTitle}>{project.title}</h3>
+                      <p className={s.projectMeta}>{project.year} · {project.role}</p>
+                    </div>
+                    <span className={s.statusTag}>{project.status}</span>
+                  </header>
+                  <p className={s.projectSummary}>{project.summary}</p>
+                  <dl className={s.steps}>
+                    {project.challenge ? <div className={s.step}><dt>Challenge</dt><dd>{project.challenge}</dd></div> : null}
+                    <div className={s.step}><dt>Approach</dt><dd>{project.approach}</dd></div>
+                    {project.outcome ? <div className={s.step}><dt>Outcome</dt><dd>{project.outcome}</dd></div> : null}
+                  </dl>
+                  <ul className={s.tech}>
+                    {project.technologies.map((tech, index) => (
+                      <li key={`${tech}-${index}`} className={s.techChip}>{tech}</li>
                     ))}
-                  </div>
-                ) : null}
-              </article>
-            ))}
+                  </ul>
+                  {links.length > 0 ? (
+                    <div className={s.links}>
+                      {links.map((link) => (
+                        <a key={link.url} className={s.linkPrimary} href={link.url} {...externalLinkProps(link.url)}>
+                          {link.label} →
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
           </div>
         </>
       )}

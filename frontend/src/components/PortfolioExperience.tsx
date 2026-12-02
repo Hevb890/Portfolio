@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { GraphCanvas } from "@/components/graph/GraphCanvas";
 import { InfoCard } from "@/components/ui/InfoCard";
@@ -10,6 +11,7 @@ import { scrollToNode } from "@/lib/scroll";
 import { FeedbackDialog } from "@/components/ui/FeedbackDialog";
 import type { MotionState } from "@/types/motion";
 import type { PortfolioData } from "@/types/portfolio";
+import { siteBasePath } from "@/lib/site";
 import s from "./experience.module.css";
 import { ProjectsDialog } from "@/components/ui/ProjectsDialog";
 
@@ -114,10 +116,13 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
       <div ref={barRef} className={s.bar} role="presentation" />
       <header className={s.hud}>
         <strong className={s.identity}>
-          {owner.name}
-          <span className={s.role}>
-            <span className={s.roleSeparator}> · </span>
-            {owner.role}
+          <Image className={s.identityMark} src={`${siteBasePath}/icon.svg`} alt="" width={40} height={40} unoptimized />
+          <span className={s.identityText}>
+            {owner.name}
+            <span className={s.role}>
+              <span className={s.roleSeparator}> · </span>
+              {owner.role}
+            </span>
           </span>
         </strong>
         <button type="button" className={s.feedbackButton} aria-label="Send feedback on the portfolio" onClick={() => setFeedbackOpen(true)}>
