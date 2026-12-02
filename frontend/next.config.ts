@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
 
+const repoName = "Portfolio";
+const isProd = process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
   /* config options here */
-  experimental: {
-    agentFeedback: true,
-  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  output: "export",
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
+  },
+  basePath: isProd && repoName ? `/${repoName}` : "",
+  assetPrefix: isProd && repoName ? `/${repoName}/` : "",
 };
 
 export default nextConfig;
