@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
-// @ts-expect-error CSS side-effect imports are handled by Next.js.
-import "@/app/globals.css";
+import "./globals.css";
 
 const font = Space_Grotesk({
   subsets: ["latin"],
@@ -14,7 +13,7 @@ const font = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Hevindu Tilakasena",
   description:
-    "Interactive portfolio of a UX/UI designer: explore case studies, process and skills as a connected graph.", 
+    "Interactive portfolio of Hevindu Tilakasena: explore Agents and Computational Social Sciences, process and skills as a connected graph.",
 };
 
 export const viewport: Viewport = {
