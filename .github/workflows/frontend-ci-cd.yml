@@ -40,11 +40,13 @@ jobs:
       - name: Lint and typecheck
         run: |
           npm run lint
-          npx tsc --noEmit
+          npm run typecheck
+          npm test
 
       - name: Build static export
         env:
           NODE_ENV: production
+          API_URL: ${{ vars.API_URL }}
         run: npm run build
 
       - name: Upload Pages artifact
