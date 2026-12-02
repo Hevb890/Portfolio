@@ -1,1 +1,4 @@
-export const siteUrl = "https://hevb890.github.io/Portfolio";
+import siteConfig from "../../site-config.json";
+
+export const siteUrl = siteConfig.siteUrl;
+export const siteBasePath = new URL(siteUrl).pathname.replace(/\/$/, "");
