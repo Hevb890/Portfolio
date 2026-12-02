@@ -82,3 +82,4 @@ button.linkPrimary { border: 0; cursor: pointer; font: inherit; font-size: 13px;
 @keyframes expand { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
 @media (max-width: 700px) { .dialog { width: calc(100% - 16px); max-height: 92dvh; } .dialogBody { padding: 14px; } }
 @media (prefers-reduced-motion: reduce) { .dialog[open] { animation: none; } }
+a.linkButton { display: inline-flex; align-items: center; text-decoration: none; }

@@ -27,19 +27,7 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
 
   const [projectsOpen, setProjectsOpen] = useState(false);
   const activeRef = useRef(0);
-
-  const selectNode = useCallback(
-    (index: number) => {
-      if (index === activeRef.current && nodes[index]?.collection) {
-        setProjectsOpen(true);
-        return;
-      }
-      scrollToNode(index, nodes.length);
-    },
-    [nodes],
-  );
-
-  const closeProjects = useCallback(() => setProjectsOpen(false), []);
+  const navigationTargetRef = useRef<number | null>(null);
 
   const handleActiveChange = useCallback((index: number) => {
     activeRef.current = index;
@@ -47,7 +35,38 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
     setDetailId(null); // leaving a node closes its detail view
   }, []);
 
-  useCameraLoop({ nodes, worldRef, markerRef, barRef, motion, onActiveChange: handleActiveChange });
+  const navigateToNode = useCallback(
+    (index: number) => {
+      if (!nodes[index]) return;
+      navigationTargetRef.current = index;
+      handleActiveChange(index);
+      scrollToNode(index, nodes.length);
+    },
+    [handleActiveChange, nodes],
+  );
+
+  const selectNode = useCallback(
+    (index: number) => {
+      if (index === activeRef.current && nodes[index]?.collection) {
+        setProjectsOpen(true);
+        return;
+      }
+      navigateToNode(index);
+    },
+    [navigateToNode, nodes],
+  );
+
+  const closeProjects = useCallback(() => setProjectsOpen(false), []);
+
+  useCameraLoop({
+    nodes,
+    worldRef,
+    markerRef,
+    barRef,
+    motion,
+    navigationTarget: navigationTargetRef,
+    onActiveChange: handleActiveChange,
+  });
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -57,13 +76,12 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const selectIndex = useCallback((index: number) => scrollToNode(index, nodes.length), [nodes.length]);
   const selectId = useCallback(
     (id: string) => {
       const index = nodes.findIndex((node) => node.id === id);
-      if (index >= 0) selectIndex(index);
+      if (index >= 0) navigateToNode(index);
     },
-    [nodes, selectIndex],
+    [navigateToNode, nodes],
   );
 
   const activeNode = nodes[activeIndex] ?? nodes[0];

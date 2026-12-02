@@ -48,7 +48,7 @@ export const portfolioData: PortfolioData = {
       label: "Projects",
       title: "Projects",
       summary: "Two areas of work: AI-based products and software-engineering projects. Pick one to see the details.",
-      position: { x: 700, y: 500 },
+      position: { x: 700, y: 300 },
       metrics: [],
       links: ["ai-projects", "se-projects"],
     },
@@ -59,7 +59,7 @@ export const portfolioData: PortfolioData = {
       title: "AI-based projects",
       summary:
         "End-to-end backend architecture for LLM chatbots, multi-agent systems, and production machine learning pipelines.",
-      position: { x: 1040, y: 260 },
+      position: { x: 800, y: 500 },
       metrics: [],
       links: ["projects"],
       collection: {
@@ -138,7 +138,7 @@ export const portfolioData: PortfolioData = {
       title: "Software engineering projects",
       summary:
         "Production web based products Where I mainly worked on the backend development with microservices architecture.",
-      position: { x: 1100, y: 650 },
+      position: { x: 600, y: 500 },
       metrics: [],
       links: ["projects"],
       collection: {
@@ -176,7 +176,7 @@ export const portfolioData: PortfolioData = {
       title: "My Experience",
       summary:
         "I have one year of hands-on industry experience at well reputed company in Sri Lanka as 6 month Intern and 6 month Consultant. I mainly worked in Data and AI team, building AI and data solutions based on customer requirements.",
-      position: { x: 500, y: 500 },
+      position: { x: 500, y: 300 },
       metrics: [
         { value: "3", label: "Production-Level Projects" },
         { value: "3", label: "POC Level Projects" },
@@ -211,7 +211,7 @@ export const portfolioData: PortfolioData = {
       title: "My Publication",
       summary:
         "My pubications are mainly focused on computation social science with agent based technology.",
-      position: { x: 360, y: 500 },
+      position: { x: 360, y: 300 },
       metrics: [
         { value: "1", label: "Publications" },
         { value: "1", label: "Awards" },
@@ -237,14 +237,15 @@ export const portfolioData: PortfolioData = {
       label: "Contact",
       title: "Let’s work together",
       summary:
-        "Open to full-time AI / ML / Agentic roles. hevinduharshana@gmail.com· Behance · LinkedIn · Dribbble.",
-      position: { x: -100, y: 150 },
-      metrics: [
-        { value: "Open", label: "to work" },
-        { value: "LinkedIn", label: "Hevindu Tilakasena" },
-        { value: "Github", label: "Hevb890" },
-      ],
+        "Open to full-time AI / ML / Agentic roles to gain and contribute industry standard projects.",
+      position: { x: 300, y: 150 },
       links: [],
+      contacts: [
+        { label: "Email", url: "mailto:hevinduharshana@gmail.com" },
+        { label: "Tel", url: "tel:+94 76 381 084" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/hevindu-tilakasena/" },
+        { label: "Github", url: "https://github.com/Hevb890" },
+      ],
     },
   ],
   satellites: [

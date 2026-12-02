@@ -25,7 +25,7 @@ export interface DetailItem {
   awards?: readonly string[];
 }
 
-export interface ProjectLink {
+export interface ExternalLink {
   label: string;
   url: string;
 }
@@ -42,7 +42,7 @@ export interface ProjectItem {
   approach: string;
   outcome?: string;
   technologies: readonly string[];
-  links?: readonly ProjectLink[];
+  links?: readonly ExternalLink[];
 }
 
 /** A group of projects (e.g. "AI-based"); the node card derives counts and technologies from it. */
@@ -59,13 +59,14 @@ export interface GraphNode {
   title: string;
   summary: string;
   position: Point;
-  metrics: readonly Metric[];
+  metrics?: readonly Metric[];
   /** Ids of the nodes this node connects to (directed, drawn as edges). */
   links: readonly string[];
   /** Headline result shown as a badge on case-study nodes. */
   badge?: string;
   details?: readonly DetailItem[];
   collection?: ProjectCollection;
+  contacts?: readonly ExternalLink[];
 }
 
 export interface Satellite {

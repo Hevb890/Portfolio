@@ -10,6 +10,9 @@ export interface Edge {
 
 export interface CameraPose {
   transform: string;
+  translateX: number;
+  translateY: number;
+  scale: number;
   /** Interpolated world position of the travelling marker. */
   x: number;
   y: number;
@@ -32,7 +35,17 @@ export function computeCameraPose(
   const compact = viewportWidth < COMPACT_BREAKPOINT;
   const last = nodes.length - 1;
   const firstNode = nodes[0];
-  if (!firstNode) return { transform: "", x: 0, y: 0, segmentT: 0 };
+  if (!firstNode) {
+    return {
+      transform: "",
+      translateX: 0,
+      translateY: 0,
+      scale: 1,
+      x: 0,
+      y: 0,
+      segmentT: 0,
+    };
+  }
 
   const position = clamp(progress, 0, 1) * last;
   const index = Math.min(Math.max(last - 1, 0), Math.floor(position));
@@ -43,10 +56,18 @@ export function computeCameraPose(
   const x = from.x + (to.x - from.x) * t;
   const y = from.y + (to.y - from.y) * t;
   const scale = (compact ? 0.75 : 1.1) - Math.sin(t * Math.PI) * 0.25;
-  const tx = viewportWidth / 2 + (compact ? 0 : viewportWidth * 0.06) - x * scale;
-  const ty = viewportHeight * (compact ? 0.5 : 0.45) - y * scale;
+  const translateX = viewportWidth / 2 + (compact ? 0 : viewportWidth * 0.06) - x * scale;
+  const translateY = viewportHeight * (compact ? 0.5 : 0.45) - y * scale;
 
-  return { transform: `translate(${tx} ${ty}) scale(${scale})`, x, y, segmentT: t };
+  return {
+    transform: `translate(${translateX} ${translateY}) scale(${scale})`,
+    translateX,
+    translateY,
+    scale,
+    x,
+    y,
+    segmentT: t,
+  };
 }
 
 export function edgePath(a: Point, b: Point): string {
