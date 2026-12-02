@@ -110,7 +110,9 @@ export default function PortfolioExperience({ data }: { data: PortfolioData }) {
       <div ref={barRef} className={s.bar} role="presentation" />
       <header className={s.hud}>
         <strong>{owner.name} · {owner.role}</strong>
-        <span className={s.hudMuted}>{activeIndex + 1} / {nodes.length}</span>
+        <button type="button" className={s.feedbackButton}>
+          Send feedback on portfolio
+        </button>
       </header>
 
       <InfoCard nodes={nodes} node={activeNode} neighbors={neighbors} detail={activeDetail} onSelect={selectId} onSelectDetail={setDetailId} onOpenProjects={() => setProjectsOpen(true)} />
